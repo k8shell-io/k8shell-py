@@ -151,4 +151,4 @@ set `K8SHELL_URL`, `K8SHELL_TOKEN` and `K8SHELL_BLUEPRINT` and run `pytest -m li
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](https://github.com/k8shell-io/k8shell-py/blob/main/LICENSE)
