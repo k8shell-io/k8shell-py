@@ -960,9 +960,9 @@ class ProviderInfo(TypedDict):
 
 
 class QueryCondition(TypedDict):
-    Field: str
-    Op: str
-    Value: list[str] | None
+    field: str
+    op: str
+    value: list[str] | None
 
 
 class QueryDescriptor(TypedDict):

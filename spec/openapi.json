@@ -3667,13 +3667,13 @@
    },
    "QueryCondition": {
     "properties": {
-     "Field": {
+     "field": {
       "type": "string"
      },
-     "Op": {
+     "op": {
       "type": "string"
      },
-     "Value": {
+     "value": {
       "items": {
        "type": "string"
       },
@@ -3684,9 +3684,9 @@
      }
     },
     "required": [
-     "Field",
-     "Op",
-     "Value"
+     "field",
+     "op",
+     "value"
     ],
     "type": "object"
    },
@@ -10203,10 +10203,27 @@
       }
      },
      {
+      "description": "At most this many; 50 by default.",
       "in": "query",
-      "name": "all",
+      "name": "limit",
       "schema": {
-       "type": "boolean"
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Leaves out this many from the start.",
+      "in": "query",
+      "name": "offset",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Only the most recent this many, the oldest of them first.",
+      "in": "query",
+      "name": "last_n",
+      "schema": {
+       "type": "integer"
       }
      }
     ],
@@ -10228,7 +10245,7 @@
       "$ref": "#/components/responses/Error"
      }
     },
-    "summary": "Recorded shell sessions, scoped by user, workspace or all.",
+    "summary": "Recorded shell sessions, of a user or a workspace when given.",
     "tags": [
      "sessions"
     ]
@@ -10594,6 +10611,24 @@
   "/api/v1/users": {
    "get": {
     "operationId": "listUsers",
+    "parameters": [
+     {
+      "description": "At most this many; 50 by default.",
+      "in": "query",
+      "name": "limit",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Leaves out this many from the start.",
+      "in": "query",
+      "name": "offset",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "content": {
