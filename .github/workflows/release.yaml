@@ -1,0 +1,42 @@
+name: release
+
+# A tag v1.2.3 publishes that version to PyPI. PyPI trusts this workflow in the
+# environment "pypi" (trusted publishing), so there is no token to keep.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e '.[dev]' build
+      - name: The tag is the package's version
+        run: test "v$(python -c 'from importlib.metadata import version; print(version("k8shell"))')" = "$GITHUB_REF_NAME"
+      - run: ruff check . && ruff format --check . && mypy && pytest
+      - run: python scripts/gen_types.py --check && python scripts/gen_sync.py --check
+      - run: python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
